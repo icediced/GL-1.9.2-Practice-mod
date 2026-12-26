@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- put your game folder here -->
+    <GameDir>C:\Games\Granny Legacy</GameDir>
+    <GameDir Condition="'$(GRANNY_DIR)' != ''">$(GRANNY_DIR)</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <Version>1.2.2</Version>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameDll Include="$(GameDir)\BepInEx\core\0Harmony.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\core\BepInEx.Unity.Common.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\core\Il2CppInterop.Common.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll" />
+    <GameDll Include="$(GameDir)\BepInEx\interop\*.dll" />
+    <Reference Include="@(GameDll)" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameDir)\BepInEx\interop\Assembly-CSharp.dll')" Text="Set GameDir in GrannyPractice.csproj to your game folder, and start the game with BepInEx once first." />
+  </Target>
+
+  <Target Name="CopyMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>
