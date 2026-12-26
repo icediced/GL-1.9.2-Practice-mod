@@ -24,7 +24,7 @@ namespace GrannyPractice
         public override void Load()
         {
             L = Log;
-            MenuKey = Config.Bind("Keys", "Menu", KeyCode.F6, "Opens the practice menu. F1, F2, F3 and R are used by GLSpeedrunMod.");
+            MenuKey = Config.Bind("Keys", "Menu", KeyCode.F6, "Opens the practice menu.");
             CheckpointKey = Config.Bind("Keys", "SetCheckpoint", KeyCode.F7, "Sets the checkpoint.");
             RewindKey = Config.Bind("Keys", "Rewind", KeyCode.F8, "Goes back to the checkpoint.");
             FreezeKey = Config.Bind("Keys", "ToggleFreeze", KeyCode.F9, "Freezes / unfreezes Granny and Grandpa.");

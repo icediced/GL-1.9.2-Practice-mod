@@ -265,7 +265,6 @@ namespace GrannyPractice
                 foreach (BepInEx.Configuration.ConfigEntry<KeyCode> e in Plugin.AllKeys) e.Value = (KeyCode)e.DefaultValue;
                 return;
             }
-            Text(R(X + 344, y, w - 320, 50), "R and F1 - F3 are already used by GLSpeedrunMod", 17, new Color(1, 1, 1, 0.6f), TextAnchor.MiddleLeft);
         }
 
         const int Rows = 10;
